@@ -9,6 +9,7 @@ import { QuoteFilters, QuoteDto } from "@/interfaces/Quote";
 import { QuoteServices } from "@/services/QuoteServices";
 import { CreateQuoteDialog } from "@/components/Quotes/CreateQuoteDialog";
 import { PagedResponse } from "@/interfaces/PagedResponse"; // Importante importar la interfaz
+import { StatusHelpDialog } from "@/components/dashboard/COTStatusHelpDialog";
 
 export default function QuoteList() {
   // Inicializamos los filtros con valores por defecto para paginación
@@ -59,10 +60,16 @@ export default function QuoteList() {
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">Gestión de Cotizaciones</h1>
           <p className="text-gray-500 mt-1">Administra cotizaciones de proveedores</p>
         </div>
+
+        <div> 
+          <StatusHelpDialog />
+        </div>
+        
         
         <div className="shrink-0">
           <CreateQuoteDialog />
         </div>
+
       </div>
 
       {/* FILTROS */}

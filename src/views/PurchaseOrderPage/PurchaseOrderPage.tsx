@@ -13,6 +13,7 @@ import type { PurchaseOrderSummary } from "@/interfaces/purchaseOrder"
 // Importación de Componentes
 import PurchaseOrderFilters from "@/components/purchaseOrder/PurchaseOrderFilters"
 import PurchaseOrdersTable from "@/components/purchaseOrder/PurchaseOrdersTable"
+import { OCStatusHelpDialog } from "@/components/dashboard/OCStatusHelpDialog"
 
 export default function PurchaseOrderPage() {
   const router = useRouter()
@@ -94,6 +95,10 @@ export default function PurchaseOrderPage() {
             <p className="text-sm text-slate-500 font-medium">
             Historial y gestión de documentos emitidos a proveedores
             </p>
+        </div>
+
+        <div className="ml-auto">
+          <OCStatusHelpDialog />
         </div>
       </div>
 
