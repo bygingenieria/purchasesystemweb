@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Shield } from "lucide-react";
+import { Shield, User } from "lucide-react";
 import { UserServices } from "@/services/UserServices";
 import { UserTable } from "@/components/User/UserTable";
 import { CreateUserDialog } from "@/components/User/CreateUserDialog";
@@ -70,10 +70,18 @@ export default function UserList() {
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-6">
       <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Gestión de Usuarios</h1>
-          <p className="text-gray-500">Administra los accesos de ByG Ingeniería</p>
+
+        {/* Título e info */}
+        <div className="flex items-center gap-4">
+          <div className="p-2 bg-red-600 rounded-xl text-white shadow-lg shadow-blue-600/20">
+            <User className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Gestión de Usuarios</h1>
+            <p className="text-gray-500">Administra los accesos de ByG Ingeniería</p>
+          </div>
         </div>
+
         <CreateUserDialog />
       </div>
 
