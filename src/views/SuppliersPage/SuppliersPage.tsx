@@ -10,6 +10,9 @@ import SupplierDetailsDialog from "@/components/supplier/SupplierDetailsDialog"
 import SupplierFilters from "@/components/supplier/SupplierFilters" // Importamos el nuevo componente
 import { cn } from "@/lib/utils"
 
+import { Building } from "lucide-react"
+
+
 export default function SuppliersPage() {
   // Datos de la tabla
   const [suppliers, setSuppliers] = useState<SupplierSummary[]>([])
@@ -220,12 +223,24 @@ export default function SuppliersPage() {
       
       {/* Cabecera */}
       <div className="flex items-center justify-between">
+
+        {/* Título e info */}
+      <div className="flex items-center gap-4">
+
+        <div className="p-2 bg-red-600 rounded-xl text-white shadow-lg shadow-blue-600/20">
+          <Building className="h-6 w-6" />
+        </div>
+
         <div>
           <h1 className="text-2xl font-bold text-[#1C1C1C]">Gestión de Proveedores</h1>
           <p className="text-sm text-[#2F2F2F] mt-1">
             Administra el catálogo de empresas y contactos.
           </p>
         </div>
+
+      </div>
+
+
         <button
           onClick={() => {
             setEditingSupplier(null)

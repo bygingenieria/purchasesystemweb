@@ -1,3 +1,5 @@
+// src/interfaces/RequesQuote.ts
+
 import { RequestQuoteSupplier } from "./RequestQuoteSupplier";
 
 export interface RequestQuote {

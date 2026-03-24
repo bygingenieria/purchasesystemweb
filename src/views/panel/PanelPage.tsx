@@ -9,7 +9,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { 
-  Package, Send, Clock, FileCheck, Truck, ArrowUpRight, ShoppingCart 
+  Package, Send, Clock, FileCheck, Truck, ArrowUpRight, ShoppingCart, 
+  LayoutDashboard
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -102,9 +103,17 @@ export default function PanelPage() {
       
       {/* Encabezado Compacto */}
       <div className="flex justify-between items-center">
-        <div>
-           <h1 className="text-xl font-bold text-[#1C1C1C]">Panel de Compras</h1>
-           <p className="text-xs text-slate-500">Resumen operativo del sistema.</p>
+
+        {/* Título e info */}
+        <div className="flex items-center gap-4">
+          <div className="p-2 bg-red-600 rounded-xl text-white shadow-lg shadow-blue-600/20">
+            <LayoutDashboard className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="text-xl font-bold text-[#1C1C1C]">Panel de Compras</h1>
+            <p className="text-xs text-slate-500">Resumen operativo del sistema.</p>
+          </div>
+
         </div>
         <DashboardHelpDialog />
       </div>
