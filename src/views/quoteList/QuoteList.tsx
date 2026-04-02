@@ -9,6 +9,9 @@ import { QuoteFilters, QuoteDto } from "@/interfaces/Quote";
 import { QuoteServices } from "@/services/QuoteServices";
 import { CreateQuoteDialog } from "@/components/Quotes/CreateQuoteDialog";
 import { PagedResponse } from "@/interfaces/PagedResponse"; // Importante importar la interfaz
+import { StatusHelpDialog } from "@/components/dashboard/COTStatusHelpDialog";
+
+import { File } from "lucide-react" // Icono para la cabecera
 
 export default function QuoteList() {
   // Inicializamos los filtros con valores por defecto para paginación
@@ -55,14 +58,27 @@ export default function QuoteList() {
       
       {/* CABECERA */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center w-full gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">Gestión de Cotizaciones</h1>
-          <p className="text-gray-500 mt-1">Administra cotizaciones de proveedores</p>
+        
+        {/* Título e info */}
+        <div className="flex items-center gap-4">
+          <div className="p-2 bg-red-600 rounded-xl text-white shadow-lg shadow-blue-600/20">
+            <File className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900">Gestión de Cotizaciones</h1>
+            <p className="text-gray-500 mt-1">Administra cotizaciones de proveedores</p>
+          </div>
         </div>
+
+        <div> 
+          <StatusHelpDialog />
+        </div>
+        
         
         <div className="shrink-0">
           <CreateQuoteDialog />
         </div>
+
       </div>
 
       {/* FILTROS */}

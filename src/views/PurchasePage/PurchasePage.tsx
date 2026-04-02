@@ -3,12 +3,16 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import type { PurchaseSummary, PurchaseDetail, PurchaseUpdate } from "@/interfaces/purchase"
-import { AlertCircle } from "lucide-react"
+import { AlertCircle, Info, FileCheck } from 'lucide-react';
 import { PurchaseServices } from "@/services/PurchaseServices"
 import PurchasesTable from "@/components/purchase/PurchasesTable"
 import PurchaseEditDialog, { PurchaseUpsertValues } from "@/components/purchase/PurchaseEditDialog"
 import PurchaseFilters from "@/components/purchase/PurchaseFilters"
 import { cn } from "@/lib/utils"
+import Cotizaciones from '../../app/cotizacion/page';
+import { DashboardHelpDialog } from "@/components/dashboard/DashboardHelpDialog"
+
+import { ShoppingCart } from "lucide-react"
 
 export default function PurchasesPage() {
   const router = useRouter()
@@ -149,43 +153,56 @@ export default function PurchasesPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 p-6 max-w-[1600px] mx-auto w-full">
-      <div>
-        <h1 className="text-2xl font-bold text-[#1C1C1C]">Gestión de Compras</h1>
-        <p className="text-sm text-[#2F2F2F] mt-1">
-          Administra solicitudes de compra, cotizaciones y seguimiento de estados
-        </p>
+  <div className="flex flex-col gap-6 p-6 max-w-[1600px] mx-auto w-full">
+      
+    <div className="flex justify-between items-center">
+      
+      {/* Título e info */}
+      <div className="flex items-center gap-4">
+        <div className="p-2 bg-red-600 rounded-xl text-white shadow-lg shadow-blue-600/20">
+          <ShoppingCart className="h-6 w-6" />
+        </div>
+        <div>
+          <h1 className="text-2xl font-bold text-[#1C1C1C]">Gestión de Compras</h1>
+          <p className="text-sm text-[#2F2F2F] mt-1">
+            Administra solicitudes de compra, cotizaciones y seguimiento de estados
+          </p>
+        </div>
       </div>
 
-      <PurchaseFilters 
+      {/* Ayuda */}
+      <DashboardHelpDialog />
+
+    </div>
+    
+    <PurchaseFilters
         search={search}
         status={status}
         startDate={startDate}
         endDate={endDate}
         sortBy={sortBy}
-        onSearchChange={(v) => { setSearch(v); setPage(1); }}
-        onStatusChange={(v) => { setStatus(v); setPage(1); }}
-        onStartDateChange={(v) => { setStartDate(v); setPage(1); }}
-        onEndDateChange={(v) => { setEndDate(v); setPage(1); }}
-        onSortChange={(v) => { setSortBy(v); setPage(1); }}
-        onClear={() => { 
-          setSearch(""); 
-          setStatus(""); 
-          setStartDate(""); 
-          setEndDate(""); 
-          setSortBy("date_desc"); 
-          setPage(1); 
-        }}
-      />
+        onSearchChange={(v) => { setSearch(v); setPage(1) } }
+        onStatusChange={(v) => { setStatus(v); setPage(1) } }
+        onStartDateChange={(v) => { setStartDate(v); setPage(1) } }
+        onEndDateChange={(v) => { setEndDate(v); setPage(1) } }
+        onSortChange={(v) => { setSortBy(v); setPage(1) } }
+        onClear={() => {
+          setSearch("")
+          setStatus("")
+          setStartDate("")
+          setEndDate("")
+          setSortBy("date_desc")
+          setPage(1)
+        } } />
 
-      {errorMsg && (
+    {errorMsg && (
         <div className="flex items-center gap-2 rounded-xl border border-[#E7313C] bg-red-50 p-4 text-sm text-[#E7313C]">
           <AlertCircle className="h-5 w-5 shrink-0" />
           <p className="font-medium">{errorMsg}</p>
         </div>
       )}
 
-      <div className="flex flex-col bg-[#FFFFFF] rounded-2xl border border-[#F2F2F2] shadow-sm overflow-hidden">
+    <div className="flex flex-col bg-[#FFFFFF] rounded-2xl border border-[#F2F2F2] shadow-sm overflow-hidden">
         <div className="px-6 py-5 border-b border-[#F2F2F2]">
           {!loading && (
             <p className="text-sm text-[#2F2F2F] mt-0.5">
@@ -243,7 +260,7 @@ export default function PurchasesPage() {
         )}
       </div>
 
-      <PurchaseEditDialog 
+    <PurchaseEditDialog 
         open={editOpen} 
         onOpenChange={(open: boolean) => { 
           setEditOpen(open)
@@ -251,8 +268,8 @@ export default function PurchasesPage() {
         }} 
         purchase={selectedPurchase} 
         onSubmit={handleEditSubmit}
-      /> 
+    /> 
 
-    </div>
+  </div>
   )
 }
